@@ -4,11 +4,20 @@ author: 'your98k'
 homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/migu-video'
 category: '去广告'
 date: '2026-12-27'
-version: '1.3'
+version: '1.4'
 
 rules:
   - 'AND,((DOMAIN-SUFFIX,migu.cn),(PROTOCOL,QUIC)),REJECT'
   - 'AND,((DOMAIN-SUFFIX,miguvideo.com),(PROTOCOL,QUIC)),REJECT'
+  - 'DOMAIN-SUFFIX,gginvasdk.miguvideo.com,REJECT'
+  - 'DOMAIN-SUFFIX,ggadoffline.miguvideo.com,REJECT'
+  - 'DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT'
+  - 'DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT'
+  - 'DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT'
+  - 'DOMAIN-SUFFIX,toblog.ctobsnssdk.com,REJECT'
+  - 'DOMAIN-SUFFIX,sdk.e.qq.com,REJECT'
+  - 'DOMAIN-SUFFIX,sdkquic.e.qq.com,REJECT'
+  - 'DOMAIN-SUFFIX,mi.gdt.qq.com,REJECT'
 
 http:
   mitm:
