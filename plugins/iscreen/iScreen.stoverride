@@ -1,0 +1,62 @@
+name: 'iScreen 会员解锁 v8'
+desc: 'iScreen（我的桌面）v8 对照实验的 Stash 版：请求侧把本地 vip=0 改成 vip=1，响应侧抬高 vip_type 档位到 3，并保留 v7 全部配置/弹窗/广告改写；另附苹果收据校验 Mock。注意：会员门禁在 StoreKit 本地权益，改返回包只能改显示、去广告，解不了会员功能。'
+author: 'ooojoker'
+homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/iscreen'
+category: '会员解锁'
+date: '2026-12-27'
+version: '8.0'
+
+arguments-version: 1
+arguments:
+  unlock_switch:
+    type: select
+    title: '启用 iScreen 会员解锁'
+    description: '关闭后三条脚本都不再生效（请求改写、响应改写、收据 Mock 全停）'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+
+http:
+  mitm:
+    - 'kuso.xyz'
+    - 'cs.kuso.xyz'
+    - 'hzm.kuso.xyz'
+    - 'pay.kuso.xyz'
+    - 'buy.itunes.apple.com'
+    - 'sandbox.itunes.apple.com'
+  script:
+    - name: 'iscreen-req'
+      match: '^${args.unlock_switch}https?://[^/]*kuso\.xyz/'
+      type: request
+      require-body: true
+      max-size: 2097152
+      timeout: 30
+      engine: auto
+    - name: 'iscreen-kuso'
+      match: '^${args.unlock_switch}https?://[^/]*kuso\.xyz/'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 30
+      engine: auto
+    - name: 'iscreen-receipt'
+      match: '^${args.unlock_switch}https?://(buy|sandbox)\.itunes\.apple\.com/verifyReceipt'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 30
+      engine: auto
+
+script-providers:
+  iscreen-req:
+    url: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/iscreen/iScreen.req.js'
+    interval: 86400
+  iscreen-kuso:
+    url: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/iscreen/iScreen.kuso.js'
+    interval: 86400
+  iscreen-receipt:
+    url: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/iscreen/iScreen.receipt.js'
+    interval: 86400
