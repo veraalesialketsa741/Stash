@@ -1,0 +1,41 @@
+name: '咪咕视频 界面净化'
+desc: '咪咕视频去广告与界面净化 Stash 版：拦截广告请求、清空搜索热词、底栏只留首页/体育/我的、个人中心推广清空；播放地址加 4K/杜比/H265 参数（会员画质），不动账号。修复：推荐流不再清空，首页恢复正常显示。'
+author: 'your98k'
+homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/migu-video'
+category: '去广告'
+date: '2026-12-27'
+version: '1.1'
+
+rules:
+  - 'AND,((DOMAIN-SUFFIX,migu.cn),(PROTOCOL,QUIC)),REJECT'
+  - 'AND,((DOMAIN-SUFFIX,miguvideo.com),(PROTOCOL,QUIC)),REJECT'
+
+http:
+  mitm:
+    - 'miguvideo.com'
+    - 'migu.cn'
+  url-rewrite:
+    - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject-404'
+  script:
+    - name: 'migu-clean'
+      match: '^https://.*(migu\.cn/search/hotword|miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios|miguvideo\.com/display/v\d/static/PERSONAL_CENTER)'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 10
+      engine: auto
+    - name: 'migu-quality'
+      match: '^https?://(play|play-pre)\.miguvideo\.com/playurl/'
+      type: request
+      require-body: false
+      max-size: 2097152
+      timeout: 10
+      engine: auto
+
+script-providers:
+  migu-clean:
+    url: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/migu-video/MiguVideo-Clean.js'
+    interval: 86400
+  migu-quality:
+    url: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/migu-video/MiguVideo-Quality.js'
+    interval: 86400
