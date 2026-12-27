@@ -4,7 +4,7 @@ author: 'your98k'
 homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/migu-video'
 category: '去广告'
 date: '2026-12-27'
-version: '1.1'
+version: '1.2'
 
 rules:
   - 'AND,((DOMAIN-SUFFIX,migu.cn),(PROTOCOL,QUIC)),REJECT'
@@ -15,7 +15,7 @@ http:
     - 'miguvideo.com'
     - 'migu.cn'
   url-rewrite:
-    - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject-200'
+    - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject'
   script:
     - name: 'migu-clean'
       match: '^https://.*(miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend|migu\.cn/search/hotword|miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios|miguvideo\.com/display/v\d/static/PERSONAL_CENTER)'
