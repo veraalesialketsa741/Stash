@@ -4,7 +4,7 @@ author: 'your98k'
 homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/migu-video'
 category: '去广告'
 date: '2026-12-27'
-version: '1.4'
+version: '1.5'
 
 rules:
   - 'AND,((DOMAIN-SUFFIX,migu.cn),(PROTOCOL,QUIC)),REJECT'
@@ -22,7 +22,25 @@ rules:
 http:
   mitm:
     - 'miguvideo.com'
+    - '*.miguvideo.com'
     - 'migu.cn'
+    - '*.migu.cn'
+    - 'ggx01.miguvideo.com'
+    - 'public-deliver4.miguvideo.com'
+    - 'recommend-dy.miguvideo.com'
+    - 'app-sc.miguvideo.com'
+    - 'v1-sc.miguvideo.com'
+    - 'v.miguvideo.com'
+    - 'v3-sc.miguvideo.com'
+    - 'display-sc.miguvideo.com'
+    - 'play-pre.miguvideo.com'
+    - 'play.miguvideo.com'
+    - 'gginvasdk.miguvideo.com'
+    - 'ggadoffline.miguvideo.com'
+    - 'jadeiteapp.migu.cn'
+    - 'rcsdk.migu.cn'
+    - 'cmvideo.cn'
+    - '*.cmvideo.cn'
   url-rewrite:
     - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject'
   script:
