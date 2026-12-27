@@ -1,5 +1,5 @@
 name: '咪咕视频 界面净化'
-desc: '咪咕视频去广告与界面净化 Stash 版：拦截广告请求、清空搜索热词、底栏只留首页/体育/我的、个人中心推广清空；播放地址加 4K/杜比/H265 参数（会员画质），不动账号。修复：推荐流不再清空，首页恢复正常显示。'
+desc: '咪咕视频去广告与界面净化 Stash 版（Loon 原版原样移植）：拦截广告请求、清空推荐流与搜索热词、底栏只留首页/体育/我的、个人中心推广清空；播放地址加 4K/杜比/H265 参数（会员画质），不动账号。注意：推荐流清空是原版设计，首页会空白。'
 author: 'your98k'
 homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/migu-video'
 category: '去广告'
@@ -18,7 +18,7 @@ http:
     - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject-200'
   script:
     - name: 'migu-clean'
-      match: '^https://.*(migu\.cn/search/hotword|miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios|miguvideo\.com/display/v\d/static/PERSONAL_CENTER)'
+      match: '^https://.*(miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend|migu\.cn/search/hotword|miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios|miguvideo\.com/display/v\d/static/PERSONAL_CENTER)'
       type: response
       require-body: true
       max-size: 2097152
