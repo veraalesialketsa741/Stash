@@ -15,7 +15,7 @@ http:
     - 'miguvideo.com'
     - 'migu.cn'
   url-rewrite:
-    - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject-404'
+    - '^https?://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject-200'
   script:
     - name: 'migu-clean'
       match: '^https://.*(migu\.cn/search/hotword|miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios|miguvideo\.com/display/v\d/static/PERSONAL_CENTER)'
