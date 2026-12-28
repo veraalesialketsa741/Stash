@@ -1,0 +1,94 @@
+name: '拼多多去广告合并版'
+desc: '可莉 PinDuoDuo_remove_ads（2026-10-02）+ 底栏直播搜索隐藏合并去重，Stash 版：拦截广告/埋点域名与直播流、空返回订单与营销接口、清理个人中心、订单与首页底栏。'
+author: 'ZenmoFeiShi, 可莉, nono'
+homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/pinduoduo'
+icon: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/pinduoduo/PinDuoDuo.png'
+category: '去广告'
+date: '2026-12-28'
+version: '1.0'
+
+arguments-version: 1
+arguments:
+  pdd_clean:
+    type: select
+    title: '启用拼多多去广告'
+    description: '关闭后重写、改写与脚本都不再生效（域名拦截规则仍生效）'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+
+rules:
+  - 'AND,((URL-REGEX,"^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)/d(\d)?"),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT'
+  - 'AND,((URL-REGEX,"^http://\[[0-9a-fA-F:]+\]/d(\d)?\?"),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT'
+  - 'AND,((DOMAIN,api.pinduoduo.com),(PROTOCOL,QUIC)),REJECT'
+  - 'DOMAIN,titan.pinduoduo.com,REJECT'
+  - 'DOMAIN,xg.pinduoduo.com,REJECT'
+  - 'DOMAIN,cdl-1.pddpic.com,REJECT'
+  - 'DOMAIN,cdl-p2.pddpic.com,REJECT'
+  - 'DOMAIN,cd-1.pddpic.com,REJECT'
+  - 'DOMAIN,apm.pinduoduo.com,REJECT'
+  - 'DOMAIN,th-b.pinduoduo.com,REJECT'
+  - 'DOMAIN,ta.pinduoduo.com,REJECT'
+  - 'DOMAIN,th.pinduoduo.com,REJECT'
+  - 'DOMAIN,th-a.pinduoduo.com,REJECT'
+  - 'DOMAIN,ta-a.pinduoduo.com,REJECT'
+  - 'DOMAIN,meta.pinduoduo.com,REJECT'
+  - 'DOMAIN,apm-a.pinduoduo.com,REJECT'
+  - 'URL-REGEX,^https?://[^/]*pddpic\.com/live/.*\.flv,REJECT'
+  - 'URL-REGEX,^https?://[^/]*pddpic\.com/.*\.mp4,REJECT'
+  - 'URL-REGEX,^https?://[^/]*pddpic\.com/.*\.m3u8,REJECT'
+  - 'URL-REGEX,^https?://[^/]*pddpic\.com/.*\.ts,REJECT'
+
+http:
+  mitm:
+    - 'api.pinduoduo.com'
+    - 'm.pinduoduo.net'
+    - 'api.yangkeduo.com'
+    - 'mobile.yangkeduo.com'
+  url-rewrite:
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/aristotle/unrated_order_for_unreceived_tab\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/aristotle/query_order_list_tabs_element\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/aquarius/hungary/global/homepage\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v3/query/order_express_group\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/search_hotquery\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/zaire_biz/chat/resource/get_list_data\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v3/query/new_chat_group\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/alexa/goods/back_up\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v3/query/personal\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/brand-olay/goods_detail/bybt_guide\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/engels/reviews/require/append\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v3/query/my_order_group\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v3/query/likes\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/phantom/gbdbpdv/extra\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/manufacturer/cross/shortcut/list\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/dunkirk/liveactivity/push/create/url/report\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/growth/nagato/app/index/gather\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/engels/wait/receive/review\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/buffon/nasus/recommend\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v2/query/goods_detail_with_tags\? - reject-dict'
+    - '^${args.pdd_clean}https?://(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)/proxy/api)/api/(?:redbull/live/|peacevideo/live/|live_lego_ssr/|pdd_live_moore_main_lego_v\d+/get_config) - reject-dict'
+    - '^${args.pdd_clean}https://m\.pinduoduo\.net/vlayer_svideo_popup\.html - reject'
+  body-rewrite:
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/search\? response-jq del(.expansion)'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/philo/personal/hub\? response-jq del(.monthly_card_entrance, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .personal_banner)'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/oak/integration/render\? response-jq del(.bottom_section_list, .ui.bottom_section, .ui.live_section.float_info)'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v3/query/order_detail_group\? response-jq del(.data.goods_list)'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/order/ response-jq del(.marketing_banner_vo, .shipping.banner_above_recommend)'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/aristotle/order_list_v4\? response-jq .orders |= map(.order_buttons |= map(del(.order_growth_tip)))'
+    - '^${args.pdd_clean}https://(?:api\.(?:pinduoduo|yangkeduo)\.com|mobile\.yangkeduo\.com|m\.pinduoduo\.net)(?:/proxy/api)?/api/alexa/homepage/hub(?:/[a-z0-9_]+)?(?:\?|$) response-jq if type == "object" and has("result") then (.result |= ((.bottom_tabs |= (if type=="array" then map(select(.link|test("^(index|chat_list|personal)\\.html"))) else . end)) | (.buffer_bottom_tabs |= (if type=="array" then map(select(.link|test("^(index|chat_list|personal)\\.html"))) else . end)) | del(.dy_module.irregular_banner_dy,.bottom_skin,.selected_bottom_skin,.top_skin,.icon_set_skin,.icon_set,.search_bar_hot_query) | (.all_top_opts |= map(del(.selected_image,.image,.height,.width))))) else . end'
+  script:
+    - name: 'pdd-remove-ads'
+      match: '^${args.pdd_clean}https://m\.pinduoduo\.net/mdkd/package\?from_app_scan'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 10
+      engine: auto
+
+script-providers:
+  pdd-remove-ads:
+    url: 'https://kelee.one/Resource/JavaScript/PinDuoDuo/PinDuoDuo_remove_ads.js'
+    interval: 86400
