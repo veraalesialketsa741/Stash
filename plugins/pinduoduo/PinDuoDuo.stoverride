@@ -5,7 +5,7 @@ homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/pinduo
 icon: 'https://cdn.jsdelivr.net/gh/veraalesialketsa741/Stash@main/plugins/pinduoduo/PinDuoDuo.png'
 category: '去广告'
 date: '2026-12-28'
-version: '1.0'
+version: '1.1'
 
 arguments-version: 1
 arguments:
@@ -69,8 +69,16 @@ http:
     - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/engels/wait/receive/review\? - reject-dict'
     - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/buffon/nasus/recommend\? - reject-dict'
     - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/caterham/v2/query/goods_detail_with_tags\? - reject-dict'
+    - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/light/live_tab/query/live_red_dot\? - reject-dict'
     - '^${args.pdd_clean}https?://(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)/proxy/api)/api/(?:redbull/live/|peacevideo/live/|live_lego_ssr/|pdd_live_moore_main_lego_v\d+/get_config) - reject-dict'
     - '^${args.pdd_clean}https://m\.pinduoduo\.net/vlayer_svideo_popup\.html - reject'
+  header-rewrite:
+    # 首页 hub：删条件请求头强制回 200 全量（不走 304 缓存），删 alt-svc 防升级 HTTP/3 绕开改写，删 ETag/Last-Modified 防 App 用缓存的旧底栏
+    - '^${args.pdd_clean}https://(?:api\.(?:pinduoduo|yangkeduo)\.com|mobile\.yangkeduo\.com|m\.pinduoduo\.net)(?:/proxy/api)?/api/alexa/homepage/hub(?:/[a-z0-9_]+)?(?:\?|$) request-del If-None-Match'
+    - '^${args.pdd_clean}https://(?:api\.(?:pinduoduo|yangkeduo)\.com|mobile\.yangkeduo\.com|m\.pinduoduo\.net)(?:/proxy/api)?/api/alexa/homepage/hub(?:/[a-z0-9_]+)?(?:\?|$) request-del If-Modified-Since'
+    - '^${args.pdd_clean}https://(?:api\.(?:pinduoduo|yangkeduo)\.com|mobile\.yangkeduo\.com|m\.pinduoduo\.net)(?:/proxy/api)?/api/alexa/homepage/hub(?:/[a-z0-9_]+)?(?:\?|$) response-del alt-svc'
+    - '^${args.pdd_clean}https://(?:api\.(?:pinduoduo|yangkeduo)\.com|mobile\.yangkeduo\.com|m\.pinduoduo\.net)(?:/proxy/api)?/api/alexa/homepage/hub(?:/[a-z0-9_]+)?(?:\?|$) response-del ETag'
+    - '^${args.pdd_clean}https://(?:api\.(?:pinduoduo|yangkeduo)\.com|mobile\.yangkeduo\.com|m\.pinduoduo\.net)(?:/proxy/api)?/api/alexa/homepage/hub(?:/[a-z0-9_]+)?(?:\?|$) response-del Last-Modified'
   body-rewrite:
     - '^${args.pdd_clean}https://api\.pinduoduo\.com/search\? response-jq del(.expansion)'
     - '^${args.pdd_clean}https://api\.pinduoduo\.com/api/philo/personal/hub\? response-jq del(.monthly_card_entrance, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .personal_banner)'
