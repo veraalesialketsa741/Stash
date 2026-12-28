@@ -1,0 +1,65 @@
+name: 'Emby 解锁（Stash 修正版）'
+desc: '修正 EMBY1 在 Stash 下仍返回 401 的问题：原脚本是 QX 写法（status 用字符串 "HTTP/1.1 200 OK"），Stash 只认数字状态码，结果 body/headers 换成了假数据、状态码却保留上游 401，Emby App 仍判未授权。本覆写用修正后的脚本（$done({response:{status:200,...}})）重新匹配 mb3admin.com 的 5 个接口。'
+author: 'veraalesialketsa741'
+homepage: 'https://github.com/veraalesialketsa741/Stash/tree/main/plugins/emby-ai'
+category: '会员解锁'
+date: '2026-12-28'
+version: '1.0'
+
+arguments-version: 1
+arguments:
+  unlock_switch:
+    type: select
+    title: '启用 Emby 解锁'
+    description: '关闭后 EMBY1-fix 脚本不再生效'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+
+http:
+  mitm:
+    - 'mb3admin.com'
+  script:
+    - name: 'EMBY1-fix'
+      match: '^${args.unlock_switch}https://mb3admin\.com/admin/service(/registration/validateDevice|/appstore/register|/registration/validate|/registration/getStatus|/supporter/retrievekey)'
+      type: request
+      require-body: false
+      max-size: 2097152
+      timeout: 30
+      engine: auto
+
+script-providers:
+  EMBY1-fix:
+    payload: |
+      // Emby Premiere 解锁（Stash 修正版）
+      // 原版 EMBY1 是 Quantumult X 写法：$done({status:"HTTP/1.1 200 OK", headers, body})
+      // Stash 不认字符串状态码，会保留上游的 401，导致 App 仍判未授权。
+      // 这里改成 Stash 的写法：$done({response:{status:200, headers, body}})
+      var url = $request.url;
+
+      var myHeaders = {
+          "Crack": "KS",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Headers": "*",
+          "Access-Control-Allow-Method": "*",
+          "Access-Control-Allow-Credentials": "true"
+      };
+
+      var obj = null;
+      if (url.indexOf('/admin/service/registration/validateDevice') != -1) {
+          obj = { "cacheExpirationDays": 365, "message": "Device Valid", "resultCode": "GOOD" };
+      } else if (url.indexOf('/admin/service/appstore/register') != -1) {
+          obj = { "featId": "", "registered": true, "expDate": "2099-01-01", "key": "" };
+      } else if (url.indexOf('/admin/service/registration/validate') != -1) {
+          obj = { "featId": "", "registered": true, "expDate": "2099-01-01", "key": "" };
+      } else if (url.indexOf('/admin/service/registration/getStatus') != -1) {
+          obj = { "planType": "Cracked", "deviceStatus": "", "subscriptions": [] };
+      } else if (url.indexOf('/admin/service/supporter/retrievekey') != -1) {
+          obj = { "Success": false, "ErrorMessage": "Supporter not found" };
+      }
+
+      if (obj === null) { $done({}); }
+      else { $done({ response: { status: 200, headers: myHeaders, body: JSON.stringify(obj) } }); }
